@@ -33,13 +33,11 @@
     </script>
 </head>
 <body class="bg-background font-inter">
-    <!-- Sidebar -->
     @include('partials.sidebar', ['activeMenu' => 'riwayat'])
 
-    <!-- Main Content -->
     <main class="ml-64 min-h-screen flex flex-col">
         <header class="sticky top-0 w-full h-16 bg-surface border-b border-border flex justify-between items-center px-6 z-40">
-            <h2 class="font-headline-sm text-primary font-bold">Riwayat Terjemahan</h2>
+            <h2 class="text-xl font-bold text-primary">Riwayat Terjemahan</h2>
             <div class="flex items-center gap-4">
                 <button class="material-symbols-outlined p-2 hover:bg-gray-100 rounded-full transition-all">settings</button>
             </div>
@@ -75,143 +73,80 @@
                 </div>
             </section>
 
-            <!-- Translation List -->
+            <!-- Translation List (tanpa tombol delete) -->
             <section class="col-span-10 lg:col-span-7 bento-card flex flex-col overflow-hidden animate-entrance" style="animation-delay: 0.2s">
                 <div class="p-6 border-b border-border flex justify-between items-center bg-surface-bright">
-                    <h3 class="font-headline-sm font-semibold">Aktivitas Terkini</h3>
+                    <h3 class="font-semibold">Aktivitas Terkini</h3>
                 </div>
                 <div class="overflow-y-auto max-h-[600px] divide-y divide-border">
-                    <!-- Item 1 -->
-                    <div class="p-6 flex items-center justify-between transition-all duration-200 group cursor-pointer history-item-hover animate-entrance" style="animation-delay: 0.3s">
-                        <div class="flex items-center gap-4">
-                            <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container">
-                                <span class="material-symbols-outlined">front_hand</span>
-                            </div>
-                            <div class="flex flex-col">
-                                <span class="font-body-md font-semibold text-on-surface">"Terima kasih atas bantuannya"</span>
-                                <div class="flex items-center gap-2 mt-1">
-                                    <span class="text-xs text-textSecondary">09:45 AM</span>
-                                    <span class="w-1 h-1 bg-border rounded-full"></span>
-                                    <span class="text-xs text-primary font-semibold">BISINDO → Teks</span>
+                    @foreach([
+                        ['text'=>'Terima kasih atas bantuannya', 'time'=>'09:45 AM', 'type'=>'BISINDO → Teks', 'icon'=>'front_hand', 'bg'=>'primary-container'],
+                        ['text'=>'Bagaimana kabar Anda hari ini?', 'time'=>'08:12 AM', 'type'=>'Teks → Gesture', 'icon'=>'keyboard', 'bg'=>'secondary-container'],
+                        ['text'=>'Senang bertemu dengan Anda', 'time'=>'Kemarin, 19:30', 'type'=>'SIBI → Teks', 'icon'=>'front_hand', 'bg'=>'primary-container'],
+                        ['text'=>'Bisa tolong ulangi?', 'time'=>'Kemarin, 15:20', 'type'=>'Suara → Teks', 'icon'=>'record_voice_over', 'bg'=>'secondary-container'],
+                    ] as $item)
+                        <div class="p-6 flex items-center justify-between transition-all duration-200 group cursor-pointer history-item-hover animate-entrance">
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-full bg-{{ $item['bg'] }} flex items-center justify-center">
+                                    <span class="material-symbols-outlined">{{ $item['icon'] }}</span>
+                                </div>
+                                <div class="flex flex-col">
+                                    <span class="font-medium text-on-surface">"{{ $item['text'] }}"</span>
+                                    <div class="flex items-center gap-2 mt-1">
+                                        <span class="text-xs text-textSecondary">{{ $item['time'] }}</span>
+                                        <span class="w-1 h-1 bg-border rounded-full"></span>
+                                        <span class="text-xs text-primary font-semibold">{{ $item['type'] }}</span>
+                                    </div>
                                 </div>
                             </div>
+                            <!-- Tombol delete dihapus -->
                         </div>
-                        <button class="p-2 text-error hover:bg-error-container rounded-lg transition-all opacity-0 group-hover:opacity-100">
-                            <span class="material-symbols-outlined">delete</span>
-                        </button>
-                    </div>
-                    <!-- Item 2 -->
-                    <div class="p-6 flex items-center justify-between transition-all duration-200 group cursor-pointer history-item-hover animate-entrance" style="animation-delay: 0.4s">
-                        <div class="flex items-center gap-4">
-                            <div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
-                                <span class="material-symbols-outlined">keyboard</span>
-                            </div>
-                            <div class="flex flex-col">
-                                <span class="font-body-md font-semibold text-on-surface">"Bagaimana kabar Anda hari ini?"</span>
-                                <div class="flex items-center gap-2 mt-1">
-                                    <span class="text-xs text-textSecondary">08:12 AM</span>
-                                    <span class="w-1 h-1 bg-border rounded-full"></span>
-                                    <span class="text-xs text-secondary font-semibold">Teks → Gesture</span>
-                                </div>
-                            </div>
-                        </div>
-                        <button class="p-2 text-error hover:bg-error-container rounded-lg transition-all opacity-0 group-hover:opacity-100">
-                            <span class="material-symbols-outlined">delete</span>
-                        </button>
-                    </div>
-                    <!-- Item 3 -->
-                    <div class="p-6 flex items-center justify-between transition-all duration-200 group cursor-pointer history-item-hover animate-entrance" style="animation-delay: 0.5s">
-                        <div class="flex items-center gap-4">
-                            <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container">
-                                <span class="material-symbols-outlined">front_hand</span>
-                            </div>
-                            <div class="flex flex-col">
-                                <span class="font-body-md font-semibold text-on-surface">"Senang bertemu dengan Anda"</span>
-                                <div class="flex items-center gap-2 mt-1">
-                                    <span class="text-xs text-textSecondary">Kemarin, 19:30</span>
-                                    <span class="w-1 h-1 bg-border rounded-full"></span>
-                                    <span class="text-xs text-primary font-semibold">SIBI → Teks</span>
-                                </div>
-                            </div>
-                        </div>
-                        <button class="p-2 text-error hover:bg-error-container rounded-lg transition-all opacity-0 group-hover:opacity-100">
-                            <span class="material-symbols-outlined">delete</span>
-                        </button>
-                    </div>
-                    <!-- Item 4 -->
-                    <div class="p-6 flex items-center justify-between transition-all duration-200 group cursor-pointer history-item-hover animate-entrance" style="animation-delay: 0.6s">
-                        <div class="flex items-center gap-4">
-                            <div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
-                                <span class="material-symbols-outlined">record_voice_over</span>
-                            </div>
-                            <div class="flex flex-col">
-                                <span class="font-body-md font-semibold text-on-surface">"Bisa tolong ulangi?"</span>
-                                <div class="flex items-center gap-2 mt-1">
-                                    <span class="text-xs text-textSecondary">Kemarin, 15:20</span>
-                                    <span class="w-1 h-1 bg-border rounded-full"></span>
-                                    <span class="text-xs text-secondary font-semibold">Suara → Teks</span>
-                                </div>
-                            </div>
-                        </div>
-                        <button class="p-2 text-error hover:bg-error-container rounded-lg transition-all opacity-0 group-hover:opacity-100">
-                            <span class="material-symbols-outlined">delete</span>
-                        </button>
-                    </div>
+                    @endforeach
                 </div>
             </section>
 
             <!-- Filters & Search -->
             <section class="col-span-10 lg:col-span-3 bento-card p-6 flex flex-col gap-6 animate-entrance" style="animation-delay: 0.25s">
                 <div>
-                    <h3 class="font-headline-sm font-semibold mb-4">Cari &amp; Filter</h3>
+                    <h3 class="font-semibold mb-4">Cari &amp; Filter</h3>
                     <div class="relative">
-                        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-textSecondary text-[20px]">search</span>
-                        <input class="w-full pl-10 pr-4 py-3 bg-surface border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none text-sm transition-all" placeholder="Cari terjemahan..." type="text">
+                        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-textSecondary">search</span>
+                        <input class="w-full pl-10 pr-4 py-3 bg-surface border border-border rounded-lg focus:ring-2 focus:ring-primary outline-none text-sm" placeholder="Cari terjemahan...">
                     </div>
                 </div>
-                <div class="flex flex-col gap-4">
+                <div>
                     <span class="text-xs text-textSecondary uppercase tracking-widest">Kategori</span>
-                    <div class="flex flex-col gap-3">
-                        <label class="flex items-center gap-3 cursor-pointer group">
-                            <input class="w-5 h-5 rounded border-border text-primary focus:ring-primary" type="checkbox">
-                            <span class="text-sm group-hover:text-primary transition-colors">Penting</span>
-                        </label>
-                        <label class="flex items-center gap-3 cursor-pointer group">
-                            <input checked class="w-5 h-5 rounded border-border text-primary focus:ring-primary" type="checkbox">
-                            <span class="text-sm group-hover:text-primary transition-colors">Umum</span>
-                        </label>
-                        <label class="flex items-center gap-3 cursor-pointer group">
-                            <input class="w-5 h-5 rounded border-border text-primary focus:ring-primary" type="checkbox">
-                            <span class="text-sm group-hover:text-primary transition-colors">Pekerjaan</span>
-                        </label>
+                    <div class="flex flex-col gap-3 mt-3">
+                        <label class="flex items-center gap-3"><input type="checkbox" class="rounded"><span class="text-sm">Penting</span></label>
+                        <label class="flex items-center gap-3"><input type="checkbox" checked><span class="text-sm">Umum</span></label>
+                        <label class="flex items-center gap-3"><input type="checkbox"><span class="text-sm">Pekerjaan</span></label>
                     </div>
                 </div>
-                <div class="flex flex-col gap-4">
+                <div>
                     <span class="text-xs text-textSecondary uppercase tracking-widest">Rentang Waktu</span>
-                    <select class="w-full px-4 py-3 bg-surface border border-border rounded-lg text-sm outline-none focus:ring-2 focus:ring-primary appearance-none">
+                    <select class="w-full mt-2 px-4 py-3 bg-surface border border-border rounded-lg text-sm">
                         <option>7 Hari Terakhir</option>
                         <option>30 Hari Terakhir</option>
                         <option>Tahun Ini</option>
-                        <option>Pilih Tanggal...</option>
                     </select>
                 </div>
-                <button class="w-full bg-secondary-container text-on-secondary-container py-3 rounded-lg text-xs font-medium hover:bg-gray-300 transition-colors mt-auto">Reset Filter</button>
+                <button class="w-full bg-secondary-container py-3 rounded-lg text-sm font-medium hover:bg-gray-300 transition">Reset Filter</button>
             </section>
 
             <!-- Weekly Summary -->
-            <section class="col-span-10 bento-card p-6 flex flex-col gap-4 animate-entrance" style="animation-delay: 0.35s">
-                <div class="flex justify-between items-center">
-                    <h3 class="font-headline-sm font-semibold">Ringkasan Mingguan</h3>
+            <section class="col-span-10 bento-card p-6 animate-entrance" style="animation-delay: 0.35s">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-semibold">Ringkasan Mingguan</h3>
                     <span class="text-xs text-textSecondary">Sen, 12 Okt - Min, 18 Okt</span>
                 </div>
-                <div class="h-32 w-full mt-4 flex items-end justify-between px-2 gap-4">
-                    <div class="flex-grow h-full relative group"><div class="absolute bottom-0 w-full bg-primary-container rounded-t-lg transition-all group-hover:bg-primary" style="height: 40%"></div><span class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs text-textSecondary">S</span></div>
-                    <div class="flex-grow h-full relative group"><div class="absolute bottom-0 w-full bg-primary-container rounded-t-lg transition-all group-hover:bg-primary" style="height: 60%"></div><span class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs text-textSecondary">S</span></div>
-                    <div class="flex-grow h-full relative group"><div class="absolute bottom-0 w-full bg-primary rounded-t-lg transition-all" style="height: 85%"></div><span class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs text-textSecondary">R</span></div>
-                    <div class="flex-grow h-full relative group"><div class="absolute bottom-0 w-full bg-primary-container rounded-t-lg transition-all group-hover:bg-primary" style="height: 55%"></div><span class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs text-textSecondary">K</span></div>
-                    <div class="flex-grow h-full relative group"><div class="absolute bottom-0 w-full bg-primary-container rounded-t-lg transition-all group-hover:bg-primary" style="height: 70%"></div><span class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs text-textSecondary">J</span></div>
-                    <div class="flex-grow h-full relative group"><div class="absolute bottom-0 w-full bg-primary-container rounded-t-lg transition-all group-hover:bg-primary" style="height: 45%"></div><span class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs text-textSecondary">S</span></div>
-                    <div class="flex-grow h-full relative group"><div class="absolute bottom-0 w-full bg-primary-container rounded-t-lg transition-all group-hover:bg-primary" style="height: 30%"></div><span class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs text-textSecondary">M</span></div>
+                <div class="h-32 w-full flex items-end justify-between gap-4">
+                    @foreach(['S','S','R','K','J','S','M'] as $day)
+                        @php $height = rand(30,85); @endphp
+                        <div class="flex-grow h-full relative group">
+                            <div class="absolute bottom-0 w-full bg-primary-container rounded-t-lg transition-all group-hover:bg-primary" style="height: {{ $height }}%"></div>
+                            <span class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs text-textSecondary">{{ $day }}</span>
+                        </div>
+                    @endforeach
                 </div>
                 <div class="h-6"></div>
             </section>
